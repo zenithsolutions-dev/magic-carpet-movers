@@ -21,60 +21,36 @@ export function ServiceHero({ service }: { service: Service }) {
       />
 
       <Container>
-        <motion.div
-          initial="hidden"
-          animate="visible"
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.08 } },
-          }}
-          className="grid gap-10 lg:grid-cols-12 items-center"
-        >
+        <div className="grid gap-10 lg:grid-cols-12 items-center">
           <div className="lg:col-span-8">
-            <motion.div
-              variants={{
-                hidden: { opacity: 0, y: 12 },
-                visible: { opacity: 1, y: 0 },
-              }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex items-center gap-3 rounded-pill bg-cloud border border-border-soft px-4 py-1.5 text-xs font-medium text-twilight mb-6"
+            <div
+              style={{ animationDuration: "0.5s" }}
+              className="rise-in inline-flex items-center gap-3 rounded-pill bg-cloud border border-border-soft px-4 py-1.5 text-xs font-medium text-twilight mb-6"
             >
               <span className="size-1.5 rounded-full bg-coral" />
               {service.short}
-            </motion.div>
+            </div>
 
-            <motion.h1
-              variants={{
-                hidden: { opacity: 0, y: 16 },
-                visible: { opacity: 1, y: 0 },
-              }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="font-display text-4xl md:text-5xl lg:text-display text-twilight text-balance leading-[1.05]"
+            <h1
+              style={{ animationDelay: "0.08s" }}
+              className="rise-in font-display text-4xl md:text-5xl lg:text-display text-twilight text-balance leading-[1.05]"
             >
               {service.title.split(" ").slice(0, -1).join(" ")}{" "}
               <span className="italic text-coral">
                 {service.title.split(" ").slice(-1)}
               </span>
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              variants={{
-                hidden: { opacity: 0, y: 16 },
-                visible: { opacity: 1, y: 0 },
-              }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-5 text-lg md:text-xl text-ink-muted max-w-2xl text-pretty leading-relaxed"
+            <p
+              style={{ animationDelay: "0.16s" }}
+              className="rise-in mt-5 text-lg md:text-xl text-ink-muted max-w-2xl text-pretty leading-relaxed"
             >
               {service.blurb}
-            </motion.p>
+            </p>
 
-            <motion.div
-              variants={{
-                hidden: { opacity: 0, y: 12 },
-                visible: { opacity: 1, y: 0 },
-              }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-8 flex flex-col sm:flex-row gap-3"
+            <div
+              style={{ animationDelay: "0.24s", animationDuration: "0.5s" }}
+              className="rise-in mt-8 flex flex-col sm:flex-row gap-3"
             >
               <Button href="/#quote" variant="primary" size="lg">
                 Quote this move
@@ -82,15 +58,13 @@ export function ServiceHero({ service }: { service: Service }) {
               <Button href={siteConfig.phoneHref} variant="outline" size="lg">
                 Call {siteConfig.phone}
               </Button>
-            </motion.div>
+            </div>
           </div>
 
           <motion.div
-            variants={{
-              hidden: { opacity: 0, scale: 0.9 },
-              visible: { opacity: 1, scale: 1 },
-            }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.32 }}
             className="lg:col-span-4 hidden lg:flex justify-center"
           >
             <motion.div
@@ -105,7 +79,7 @@ export function ServiceHero({ service }: { service: Service }) {
               <ServiceIcon k={service.iconKey} className="size-20 text-coral" />
             </motion.div>
           </motion.div>
-        </motion.div>
+        </div>
       </Container>
     </section>
   );

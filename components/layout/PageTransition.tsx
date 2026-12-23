@@ -2,25 +2,21 @@
 
 import * as React from "react";
 import { usePathname } from "next/navigation";
-import { motion, useReducedMotion } from "motion/react";
 
+/**
+ * Fades each page in. CSS on purpose: an animation library would put the page
+ * in the server HTML at opacity 0, blank until all the JavaScript has loaded.
+ */
 export function PageTransition({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const reduce = useReducedMotion();
-
-  if (reduce) {
-    return <>{children}</>;
-  }
 
   return (
-    <motion.div
+    <div
       key={pathname}
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-      className="min-h-[60vh]"
+      className="rise-in min-h-[60vh]"
+      style={{ "--rise": "8px", animationDuration: "0.4s" } as React.CSSProperties}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

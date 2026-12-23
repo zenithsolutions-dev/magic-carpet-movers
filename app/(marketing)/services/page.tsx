@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Container } from "@/components/layout/Container";
 import { ServicesGrid } from "@/components/sections/ServicesGrid";
 import { CTABanner } from "@/components/sections/CTABanner";
-import { Reveal } from "@/components/primitives/Reveal";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -16,7 +15,7 @@ export default function ServicesIndexPage() {
     <>
       <section className="pt-12 pb-12 md:pt-20 md:pb-16">
         <Container>
-          <Reveal className="max-w-3xl">
+          <div className="rise-in max-w-3xl">
             <p className="text-sm uppercase tracking-[0.18em] text-coral font-semibold mb-4">
               Services
             </p>
@@ -29,7 +28,7 @@ export default function ServicesIndexPage() {
               the country, we sized our services around what people actually
               need — not what fits a sales script.
             </p>
-          </Reveal>
+          </div>
         </Container>
       </section>
 

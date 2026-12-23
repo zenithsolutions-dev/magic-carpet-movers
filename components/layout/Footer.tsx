@@ -6,7 +6,8 @@ import { siteConfig, services } from "@/lib/site-config";
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="mt-24 bg-twilight text-cloud">
+    // Bottom padding keeps the last lines clear of the mobile call/quote bar.
+    <footer className="mt-24 bg-twilight pb-16 text-cloud md:pb-0">
       <Container>
         <div className="grid gap-10 py-16 md:grid-cols-12">
           <div className="md:col-span-4 flex flex-col gap-4">
