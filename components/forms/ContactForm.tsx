@@ -2,10 +2,10 @@
 
 import * as React from "react";
 import { useActionState } from "react";
-import Script from "next/script";
 import { motion } from "motion/react";
 import { Input } from "@/components/primitives/Input";
 import { SubmitButton } from "@/components/forms/SubmitButton";
+import { Turnstile } from "@/components/forms/Turnstile";
 import { submitContact } from "@/app/actions/contact";
 import { initialContactState, type ContactState } from "@/lib/form-state";
 import { useFormValidator } from "@/lib/use-form-validator";
@@ -63,10 +63,6 @@ const contactSchema = {
   };
 };
 
-// Cloudflare Turnstile is opt-in: the widget renders (and the script loads)
-// only when a site key is configured, so the form works before provisioning.
-const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
-
 export function ContactForm() {
   const [state, formAction] = useActionState<ContactState, FormData>(
     submitContact,
@@ -83,14 +79,6 @@ export function ContactForm() {
     // We only react to a new fieldErrors object reference from the server.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.fieldErrors]);
-
-// A Turnstile token is single-use. After a rejected submission the widget
-  // must issue a fresh one, or the visitor's retry would be refused.
-  React.useEffect(() => {
-    if (!state.error) return;
-    const w = window as unknown as { turnstile?: { reset: () => void } };
-    w.turnstile?.reset();
-  }, [state]);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     const { valid } = form.validateAll();
@@ -215,18 +203,7 @@ export function ContactForm() {
         )}
       </div>
 
-      {TURNSTILE_SITE_KEY && (
-        <>
-          <Script
-            src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-            strategy="lazyOnload"
-          />
-          {/* Implicit rendering: Turnstile finds this div, renders the
-              challenge, and injects a hidden `cf-turnstile-response` input
-              that submits with the form. */}
-          <div className="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY} />
-        </>
-      )}
+      <Turnstile rejected={state.error ? state : null} />
 
       {state.error && !state.fieldErrors && (
         <p
