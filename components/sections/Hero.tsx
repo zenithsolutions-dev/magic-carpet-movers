@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { motion, useReducedMotion } from "motion/react";
 import { Button } from "@/components/primitives/Button";
 import { Container } from "@/components/layout/Container";
 import { siteConfig } from "@/lib/site-config";
@@ -9,10 +8,11 @@ import { siteConfig } from "@/lib/site-config";
 /**
  * Full-bleed hero: real operational photography with a video slot ready.
  * Drop a file at /public/hero.mp4 (a short, muted, looping clip of the crew /
- * a truck) and it plays automatically over the poster image — no code change.
+ * a truck) and it plays over the poster image once the page has loaded — no
+ * code change.
  */
 export function Hero() {
-  const reduce = useReducedMotion();
+  const videoRef = React.useRef<HTMLVideoElement>(null);
   const [from, setFrom] = React.useState("");
   const [to, setTo] = React.useState("");
   const [date, setDate] = React.useState("");
@@ -26,18 +26,35 @@ export function Hero() {
     document.getElementById("quote")?.scrollIntoView({ behavior: "smooth" });
   }
 
-  const fade = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0 },
-  };
+  // The clip is over 2 MB, so it starts only once the page has loaded. Visitors
+  // on data saver or reduced motion keep the photo.
+  React.useEffect(() => {
+    const { connection } = navigator as Navigator & {
+      connection?: { saveData?: boolean };
+    };
+    if (
+      connection?.saveData ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+
+    // A browser may refuse to autoplay (e.g. low-power mode): the photo stays.
+    const play = () => void videoRef.current?.play().catch(() => {});
+    if (document.readyState === "complete") {
+      play();
+      return;
+    }
+    window.addEventListener("load", play, { once: true });
+    return () => window.removeEventListener("load", play);
+  }, []);
 
   return (
     <section className="relative isolate overflow-hidden -mt-16 md:-mt-20">
       {/* ── background media: video (if present) over poster photo ── */}
       <video
+        ref={videoRef}
         className="absolute inset-0 -z-20 h-full w-full object-cover"
-        poster="/photos/hero-crew.jpg"
-        autoPlay
+        poster="/photos/hero-crew.webp"
         muted
         loop
         playsInline
@@ -62,17 +79,8 @@ export function Hero() {
       <Container>
         <div className="grid items-center gap-10 py-24 md:py-28 lg:grid-cols-12 lg:gap-8 lg:py-32">
           {/* ── copy ── */}
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={{ visible: { transition: { staggerChildren: 0.08 } } }}
-            className="lg:col-span-7 xl:col-span-7 text-cloud"
-          >
-            <motion.div
-              variants={fade}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="flex items-center gap-2.5 md:gap-3 mb-5"
-            >
+          <div className="lg:col-span-7 xl:col-span-7 text-cloud">
+            <div className="rise-in flex items-center gap-2.5 md:gap-3 mb-5">
               <svg
                 viewBox="0 0 24 24"
                 aria-hidden
@@ -91,32 +99,29 @@ export function Hero() {
                 Ottawa &ndash; Gatineau{" "}
                 <span className="text-coral-soft">to all Canada</span>
               </span>
-            </motion.div>
+            </div>
 
-            <motion.h1
-              variants={fade}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="font-poster uppercase text-display leading-[0.9] text-balance"
+            <h1
+              style={{ animationDelay: "0.08s", animationDuration: "0.7s" }}
+              className="rise-in font-poster uppercase text-display leading-[0.9] text-balance"
             >
               Moving day,
               <br />
               <span className="text-coral-soft">made effortless.</span>
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              variants={fade}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 max-w-xl text-lg md:text-xl text-cloud/80 leading-relaxed text-pretty"
+            <p
+              style={{ animationDelay: "0.16s" }}
+              className="rise-in mt-6 max-w-xl text-lg md:text-xl text-cloud/80 leading-relaxed text-pretty"
             >
               Local &amp; long-distance moving, packing, furniture assembly, and
               Canada-wide + international shipping. Licensed, insured, and careful
               with every box &mdash; we move it like it&rsquo;s magic.
-            </motion.p>
+            </p>
 
-            <motion.div
-              variants={fade}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-8 flex flex-col sm:flex-row gap-3"
+            <div
+              style={{ animationDelay: "0.24s" }}
+              className="rise-in mt-8 flex flex-col sm:flex-row gap-3"
             >
               <Button href="#quote" variant="primary" size="lg">
                 Get a free quote
@@ -133,23 +138,20 @@ export function Hero() {
                 </svg>
                 {siteConfig.phone}
               </a>
-            </motion.div>
+            </div>
 
-            <motion.p
-              variants={fade}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-5 text-sm text-cloud/60"
+            <p
+              style={{ animationDelay: "0.32s" }}
+              className="rise-in mt-5 text-sm text-cloud/60"
             >
               Free, no-obligation estimate · Available 24/7 · Fully insured
-            </motion.p>
-          </motion.div>
+            </p>
+          </div>
 
           {/* ── inline quick-quote card ── */}
-          <motion.div
-            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.25 }}
-            className="lg:col-span-5 xl:col-span-5"
+          <div
+            style={{ animationDelay: "0.25s", animationDuration: "0.7s" }}
+            className="rise-in lg:col-span-5 xl:col-span-5"
           >
             <form
               onSubmit={submitQuote}
@@ -202,7 +204,7 @@ export function Hero() {
                 Takes under a minute · We reply anytime, day or night
               </p>
             </form>
-          </motion.div>
+          </div>
         </div>
       </Container>
     </section>

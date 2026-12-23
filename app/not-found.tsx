@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/primitives/Button";
-import { CarpetIllustration } from "@/components/brand/CarpetIllustration";
+import { LazyCarpetIllustration } from "@/components/brand/LazyCarpetIllustration";
 import { Logo } from "@/components/brand/Logo";
 
 export default function NotFound() {
@@ -16,7 +16,7 @@ export default function NotFound() {
         <Container size="narrow">
           <div className="text-center">
             <div className="max-w-sm mx-auto mb-8">
-              <CarpetIllustration variant="compact" />
+              <LazyCarpetIllustration variant="compact" />
             </div>
             <p className="text-sm uppercase tracking-[0.18em] text-coral font-semibold mb-4">
               404

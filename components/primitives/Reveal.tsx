@@ -1,9 +1,29 @@
 "use client";
 
 import * as React from "react";
-import { motion, useReducedMotion, type Variants } from "motion/react";
+import { motion, type Variants } from "motion/react";
 import { fadeUp, stagger } from "@/lib/utils/motion-presets";
 import { cn } from "@/lib/utils/cn";
+
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+
+/**
+ * motion's own hook is already true while hydrating. Returning a plain element
+ * at that point does not match the server HTML, and React would leave the
+ * server's opacity: 0 in place, so the section would never show. This one is
+ * false for the hydration render and switches right after it.
+ */
+function useReducedMotion() {
+  return React.useSyncExternalStore(
+    (onChange) => {
+      const query = window.matchMedia(REDUCED_MOTION);
+      query.addEventListener("change", onChange);
+      return () => query.removeEventListener("change", onChange);
+    },
+    () => window.matchMedia(REDUCED_MOTION).matches,
+    () => false,
+  );
+}
 
 type Props = {
   children: React.ReactNode;
