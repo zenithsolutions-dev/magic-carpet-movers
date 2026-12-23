@@ -24,7 +24,7 @@ export function ServiceCard({ service }: { service: Service }) {
       className="group h-full"
     >
       <Link
-        href="#quote"
+        href="/#quote"
         className="relative flex h-full flex-col overflow-hidden rounded-xl bg-cloud border border-border-soft p-7 shadow-soft transition-all duration-300 group-hover:shadow-lift group-hover:border-coral/30"
       >
         <div
